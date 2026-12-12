@@ -5,8 +5,6 @@ shell. One search box over every application and every entry in the Omarchy
 menu, ranked by what you actually pick: type a query you have used before and
 what you chose last time comes first.
 
-![The supermenu](preview.png)
-
 - **Everything in one list.** Apps, Omarchy's commands and its submenus are
   searched together. The selected row shows where it lives (`Setup › Network`),
   and a submenu is marked with a chevron.
