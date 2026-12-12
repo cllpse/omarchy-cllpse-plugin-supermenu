@@ -72,8 +72,9 @@ engine's component cache keeps serving the old one. Restart the shell.
   and below. Since 2026-12-06 the dotfiles repo's marks carry a margin inside
   their own files, 12.5% a side, so an app image's ink is 80% of the slot here.
   That margin is meant to show in the rows; the switcher alone takes it back,
-  drawing marks at `display + xs` (its `Hud.qml`, `iconDrawn`). The search text and the back button sit on the same columns as the
-  rows. Two exceptions were set by eye: `iconNudge` moves a row's icon two
+  drawing marks at `display + xs` (its `Hud.qml`, `iconDrawn`). Search text
+  stays on the section header column in every menu. Two exceptions were set by
+  eye: `iconNudge` moves a row's icon two
   units left of `rowPaddingX` (its name stays put), and `searchTopPadding`, the
   band above the search field, is two units under `padding`. A new inset should come from these, not a fresh `Style.space()`
   literal, and a gap between rows has to stay in `rowY()` (which counts one

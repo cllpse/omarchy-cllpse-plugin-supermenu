@@ -114,16 +114,15 @@ the fast-typing hand-off and an upstream gap: [`docs/internals.md`](docs/interna
 
 ## Theming
 
-The card binds the active theme's menu colours and Hyprland's
-`decoration:rounding`, so it tracks your theme with nothing to configure. One
-size can be pinned from a theme's `[spacing]` section, as the window switcher's
-are:
+The card uses the active theme's menu colours and Hyprland's window outline
+radius. The selection uses the same rounding power as the card.
+One size can be pinned from a theme's `[spacing]` section:
 
 | token | default | what it sets |
 |---|---|---|
 | `supermenu-card-padding` | 6 | space between the card's border and its contents: the rows' side inset, the list's top and bottom margins, the space above the search field |
 
-The selected row's corner is concentric with the card's: Hyprland's rounding,
+The selected row's corner is concentric with the card's: the outline radius,
 less the distance from the card's edge in to the rows (border plus
 `supermenu-card-padding`). Padding at or past the rounding gives square rows.
 

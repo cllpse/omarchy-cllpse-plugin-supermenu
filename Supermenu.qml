@@ -1221,11 +1221,9 @@ Item {
   //   rowPaddingX  a row's own horizontal padding: where the icon column and
   //                a section header's text start, where the chevron ends. The
   //                switcher's padding inside a tile, Style.spacing.rowPaddingX.
-  //                The search field's text and back button sit on the same
-  //                column.
   //   innerGap     between things in a row: icon to name, name to context,
-  //                text to the accessories, and the search text after the back
-  //                button. The switcher's icon-to-name gap, Style.spacing.lg.
+  //                and text to the accessories. The switcher's icon-to-name
+  //                gap, Style.spacing.lg.
   // The icon slot is the icon as drawn, so no margin hides inside it: an app
   // image fills it edge to edge, and a glyph's ink does, its larger em box
   // centred on it. A row is the slot with innerGap above and below: 56 at text
@@ -1239,6 +1237,7 @@ Item {
   // draw inside their box with a margin of their own, so on the padding alone
   // they read as further in than the chevron at the other end.
   readonly property int iconNudge: Style.space(2)
+  readonly property int labelColumn: root.rowPaddingX + root.iconSlotWidth + root.innerGap
   readonly property int rowHeight: root.iconSlotWidth + root.innerGap * 2
   // A section header is a row like any other, at the item text's size.
   readonly property int headerRowHeight: root.rowHeight
@@ -1358,45 +1357,11 @@ Item {
           anchors.right: parent.right
           height: root.searchHeight
 
-          Rectangle {
-            id: backButton
-            visible: root.activeMenu !== "root"
-            anchors.left: parent.left
-            anchors.leftMargin: root.listInset + root.rowPaddingX
-            // Centred in the row-height band below the padding, as a row's
-            // contents are.
-            anchors.verticalCenter: parent.verticalCenter
-            anchors.verticalCenterOffset: root.searchTopPadding / 2
-            width: root.iconSlotWidth
-            height: width
-            radius: Style.space(6)
-            color: backMouse.containsMouse ? Util.alpha(root.foreground, 0.16) : Util.alpha(root.foreground, 0.08)
-
-            Text {
-              anchors.centerIn: parent
-              textFormat: Text.PlainText
-              text: "󰁍"
-              color: root.foreground
-              font.family: root.fontFamily
-              // The query's size, beside it (2026-10-17). It was body.
-              font.pixelSize: root.itemTextSize
-            }
-
-            MouseArea {
-              id: backMouse
-              anchors.fill: parent
-              hoverEnabled: true
-              cursorShape: Qt.PointingHandCursor
-              onClicked: root.goBack()
-            }
-          }
-
           TextInput {
             id: input
-            // On the rows' icon column, or after the back button on their
-            // name column.
-            anchors.left: backButton.visible ? backButton.right : parent.left
-            anchors.leftMargin: backButton.visible ? root.innerGap : root.listInset + root.rowPaddingX
+            // Keep the original root-menu inset at every level.
+            anchors.left: parent.left
+            anchors.leftMargin: root.listInset + root.rowPaddingX
             anchors.right: parent.right
             anchors.rightMargin: root.listInset + root.rowPaddingX
             anchors.verticalCenter: parent.verticalCenter
@@ -1555,8 +1520,8 @@ Item {
               // full width when it can, and the context never moves it.
               Item {
                 id: labels
-                anchors.left: iconSlot.right
-                anchors.leftMargin: root.innerGap + root.iconNudge
+                anchors.left: parent.left
+                anchors.leftMargin: root.labelColumn
                 anchors.right: accessories.left
                 anchors.rightMargin: root.innerGap
                 anchors.verticalCenter: parent.verticalCenter
