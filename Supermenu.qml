@@ -1,4 +1,5 @@
 import QtQuick
+import QtQuick.Shapes
 import Quickshell
 import Quickshell.Hyprland
 import Quickshell.Io
@@ -26,6 +27,7 @@ Item {
   property string omarchyPath: Quickshell.env("OMARCHY_PATH")
   property var shell: null
   property var manifest: null
+  WindowCorners { id: windowCorners }
 
   // Omarchy's application library: the DesktopEntries list with its hidden-entry
   // filters, the icon index (which is how ~/.icons drop-ins outrank the
@@ -1290,9 +1292,9 @@ Item {
   TextMetrics { id: chevronInk; font: referenceMetrics.font; text: root.chevronGlyph }
   // Concentric with the card, as the switcher's highlight is: the card's
   // radius less the row's distance in from its edge (border plus padding), so
-  // the two curves run parallel. 18 - (2 + 7) = 9 at text size 13. Padding at
-  // or past the rounding gives a square row.
-  readonly property int rowRadius: Math.max(0, Style.cornerRadius - card.contentLeftInset - root.listInset)
+  // the two curves share a corner centre. An inset at or past the rounding
+  // gives a square row.
+  readonly property real rowRadius: Math.max(0, card.radius - card.contentLeftInset - root.listInset)
 
   // No backdrop: like Raycast, the card floats over the desktop as it is. True
   // dims the screen behind it in the menu's scrim colour, the way the Omarchy
@@ -1327,14 +1329,15 @@ Item {
       onClicked: root.dismiss(true)
     }
 
-    BorderSurface {
+    SquircleSurface {
       id: card
       width: root.cardWidth
       height: root.cardHeight
       anchors.horizontalCenter: parent.horizontalCenter
       // Above centre, where Raycast sits: the eye lands on the search field.
       y: Math.max(Style.gapsOut, Math.round((root.screenHeight - root.cardHeight) * 0.38))
-      radius: Style.cornerRadius
+      radius: windowCorners.outlineRadius
+      power: windowCorners.power
       color: root.background
       borderSpec: root.borderSpec
 
@@ -1498,7 +1501,8 @@ Item {
             // The selection is the menu's selected fill and selected-border,
             // switched rather than faded: a fade between rows was tried
             // (the switcher's tiles fade theirs) and dropped.
-            BorderSurface {
+            SquircleSurface {
+              power: card.power
               visible: !row.isHeader
               anchors.fill: parent
               // A disabled row (software already installed) fades as the
@@ -1696,17 +1700,21 @@ Item {
           }
         }
 
-        Rectangle {
+        SquircleSurface {
+          id: bottomScrim
           anchors.bottom: list.bottom
           anchors.left: parent.left
           anchors.right: parent.right
           height: root.scrimHeight
-          radius: Math.max(0, Style.cornerRadius - card.contentBottomInset)
+          radius: Math.max(0, card.radius - card.contentLeftInset)
+          radiusY: Math.max(0, card.radius - card.contentBottomInset)
+          power: card.power
           visible: opacity > 0
           opacity: list.contentHeight > list.height
             ? Math.max(0, Math.min(1, (list.originY + list.contentHeight - list.height - list.contentY) / height))
             : 0
-          gradient: Gradient {
+          fillGradient: LinearGradient {
+            x1: 0; y1: 0; x2: 0; y2: bottomScrim.height
             GradientStop { position: 0; color: Util.alpha(root.background, 0) }
             GradientStop { position: 1; color: root.background }
           }
