@@ -1,7 +1,7 @@
 -- Supermenu (cllpse.supermenu) -- appearance. OPTIONAL.
 --
--- Append to ~/.config/hypr/looknfeel.lua. Without it the supermenu still works;
--- it just will not fade the way Omarchy's own panels do.
+-- Append to ~/.config/hypr/looknfeel.lua. Without it the supermenu still works,
+-- but its card uses Hyprland's default layer animations.
 --
 -- A later layer rule wins over an earlier one, so this needs no edit to any
 -- Omarchy file.
@@ -29,14 +29,13 @@
 --   ignore_alpha = 0.6,
 -- })
 
--- Omarchy opts its keyboard-driven panels out of the compositor's map fade, so
--- they snap in. A third-party namespace is not in that list and fades by
--- default; this states it either way. Swap in `no_anim = true, animation =
--- "none"` to snap in like Omarchy's own menu.
+-- Show and hide the card immediately. A third-party namespace is not in
+-- Omarchy's no_anim list and otherwise fades by default. This rule also wins
+-- over any broader fade rule loaded earlier.
 hl.layer_rule({
   match = { namespace = "^omarchy-supermenu$" },
-  no_anim = false,
-  animation = "fade",
+  no_anim = true,
+  animation = "none",
 })
 
 -- The keystroke catcher (omarchy-supermenu-catcher) is a 1x1 transparent

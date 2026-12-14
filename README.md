@@ -53,9 +53,9 @@ it, and every script that uses it as a pick-from-a-list prompt still does.
 `SUPER+ALT+SPACE` is not that menu on Omarchy 4.5: it opens the dock's Apps.
 
 Optionally append [`hypr/supermenu-looknfeel.lua`](hypr/supermenu-looknfeel.lua)
-to `~/.config/hypr/looknfeel.lua` for a map fade, and to spare the invisible
-keystroke catcher a fade on every open. Its blur rule is in there commented
-out: blur on a full-screen layer halved the frame rate (measured on the window
+to `~/.config/hypr/looknfeel.lua` to remove the reveal/hide fade, and to spare
+the invisible keystroke catcher a fade on every open. Its blur rule is in there
+commented out: blur on a full-screen layer halved the frame rate (measured on the window
 switcher), and an opaque card has nothing to blur through:
 
 ```bash
